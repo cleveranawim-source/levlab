@@ -44,10 +44,11 @@ function Count({ value }) {
 export function HomeFacts() {
   const tools = TOOLS.filter((tool) => tool.url).length;
   const coreTotal = CURRICULUM.grades * CURRICULUM.coreLessonsPerGrade;
+  // 실제로 공개한 것만 센다. 전체 과정 102차시는 문의로 안내하므로 첫 화면 숫자에는 넣지 않는다.
   const facts = [
-    { domain: "self", label: `중1~중3 전체 과정 ${CURRICULUM.totalLessons}차시`, body: <><span><Count value={CURRICULUM.totalLessons} />차시</span><small>중1~중3 전체 과정</small></> },
-    { domain: "inter", label: `${CURRICULUM.skills}개 사회정서기술`, body: <><span><Count value={CURRICULUM.skills} />개</span><small>사회정서기술</small></> },
-    { domain: "comm", label: `학년별 핵심 ${CURRICULUM.coreLessonsPerGrade}차시, 총 ${coreTotal}차시`, body: <><span><Count value={CURRICULUM.coreLessonsPerGrade} />차시 <small className="wit-fact-total">× {CURRICULUM.grades}개 학년 = {coreTotal}</small></span><small>학년별 핵심 수업</small></> },
+    { domain: "self", label: `공개한 핵심 수업 ${coreTotal}차시 (학년별 ${CURRICULUM.coreLessonsPerGrade}차시, ${CURRICULUM.grades}개 학년)`, body: <><span><Count value={coreTotal} />차시</span><small>공개한 핵심 수업 · 학년별 {CURRICULUM.coreLessonsPerGrade}차시</small></> },
+    { domain: "inter", label: `${CURRICULUM.domains}개 영역`, body: <><span><Count value={CURRICULUM.domains} />개</span><small>서울 사회정서교육 영역</small></> },
+    { domain: "comm", label: `${CURRICULUM.skills}개 사회정서기술`, body: <><span><Count value={CURRICULUM.skills} />개</span><small>사회정서기술</small></> },
     { domain: "well", label: `웹앱·게임 ${tools}개`, body: <><span><Count value={tools} />개</span><small>웹앱·게임</small></> },
   ];
   return <ul className="home-facts wit-facts" aria-label="레브랩 수업과 콘텐츠" data-wit-facts>

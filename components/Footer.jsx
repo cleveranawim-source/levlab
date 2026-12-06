@@ -28,7 +28,9 @@ export default function Footer() {
           <Link href="/contact">문의·협업</Link>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
-        <div className="copy">© 2026 Lev Lab. 마음을 읽는 교육. · <Link href="/privacy">개인정보 처리방침</Link></div>
+        <div className="copy">© 2026 Lev Lab. 마음을 읽는 교육. · <Link href="/privacy">개인정보 처리방침</Link>
+          <p className="copy-terms">수업 자료는 학교 수업과 교사 연수에서 자유롭게 쓰실 수 있습니다. 출처(레브랩)를 밝혀 주시고, 재배포·판매는 삼가 주세요.</p>
+        </div>
       </div>
     </footer>
   );

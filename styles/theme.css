@@ -249,6 +249,7 @@ footer.foot .foot-h { font-size: 16px; font-weight: 700; letter-spacing: 0; text
 .foot a:hover { text-decoration: underline; }
 .foot .copy { grid-column: 1 / -1; border-top: 1px solid #597865; padding-top: 20px; font-size: 13px; color: #E2EDE5; }
 .foot .copy a { display: inline; color: #FFFFFF; }
+.foot .copy-terms { margin: 8px 0 0; max-width: 62ch; }
 footer.foot a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px; border-radius: var(--r-sm); }
 
 /* Restyle existing content classes without taking ownership of content.css. */

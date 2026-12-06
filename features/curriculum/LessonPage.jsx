@@ -167,7 +167,8 @@ export default function LessonPage({ slug }) {
           {L.models?.length > 0 && <details className="more"><summary>적용한 수업 모형</summary><ul>{L.models.map((m) => <li key={m}>{m}</li>)}</ul></details>}
 
           <h2 className="sec-title" id="files-h">수업 자료</h2>
-          {files.length > 0 ? (
+          {files.length > 0 ? (<>
+            <p className="muted small kit-terms"><b>이용 조건</b> 학교 수업과 교사 연수에서 자유롭게 쓰고, 우리 반에 맞게 고쳐 쓰셔도 됩니다. 쓰실 때 출처(레브랩 levlab.co.kr)를 밝혀 주세요. 자료를 다시 배포하거나 판매하는 것은 허락하지 않습니다.</p>
             <ul className="kit-list">{files.map((f) => (
               <li key={f.href}><a href={f.href} download className="kit-item">
                 <span className="kit-type">{f.type}</span>
@@ -175,7 +176,7 @@ export default function LessonPage({ slug }) {
                 <span className="kit-meta">{f.meta}<span className="sr-only"> 받기</span></span>
               </a></li>
             ))}</ul>
-          ) : (
+          </>) : (
             <p className="muted">지도안·활동지·수업 슬라이드는 준비되는 대로 이 자리에 올립니다. 먼저 필요하시면 <Link href="/contact">문의</Link>해 주세요.</p>
           )}
 

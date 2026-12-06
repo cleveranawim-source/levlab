@@ -35,7 +35,6 @@
   .wit-facts li > div > span { font-size: 18px; font-weight: 700; white-space: nowrap; }
   .wit-count { display: inline-block; min-width: calc(var(--digits) * .62em); font-size: 30px; font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums; }
   .wit-facts small { font-size: 14px; }
-  .wit-facts .wit-fact-total { font-size: 12px; font-weight: 500; }
 
   .wit-tape { overflow: clip; padding-block: 32px; margin-block: -14px; }
   .wit-tape-strip { position: relative; z-index: 1; background: var(--hl); color: #1E2A24; transform: rotate(-1.4deg) scaleX(1.03); padding-block: 12px; }
@@ -84,7 +83,6 @@
   .wit-facts li > div > span { font-size: 15px; }
   .wit-count { font-size: 25px; }
   .wit-facts small { font-size: 12px; }
-  .wit-facts .wit-fact-total { font-size: 10px; }
   .wit-tape-track { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
