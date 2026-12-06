@@ -64,6 +64,12 @@ export default function LessonPage({ slug }) {
                 <span>핵심 {L.coreOrder}차시 · 전체 과정 {L.sourceLesson}차시</span>
                 {L.subjects?.length > 0 && <span>관련 교과 {L.subjects.join(", ")}</span>}
               </p>
+              {(slidesAvailable || files.length > 0) && (
+                <div className="lesson-actions">
+                  {slidesAvailable && <Link href={`/lessons/${slug}/slides`} className="btn btn-solid lesson-slides-link">수업 화면 열기</Link>}
+                  {files.length > 0 && <a href="#files-h" className="btn btn-ghost">수업 자료 받기 <span className="la-count">{files.length}개</span></a>}
+                </div>
+              )}
             </div>
           </div>
 

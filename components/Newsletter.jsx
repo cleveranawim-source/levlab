@@ -63,7 +63,7 @@ export default function Newsletter() {
       <div className="wrap">
         <div className="news">
           <h2>새 수업이 열리면 알려 드릴게요</h2>
-          <p>핵심 15차시 수업과 새 웹앱이 공개될 때 이메일로 소식을 보냅니다.</p>
+          <p>새 수업 자료와 웹앱이 공개될 때 이메일로 소식을 보냅니다.</p>
           <form onSubmit={submit} noValidate>
             <input
               type="email"

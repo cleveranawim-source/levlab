@@ -47,13 +47,13 @@ export default function CurriculumIndex() {
           <h2 className="sec-title" id="years-h">같은 기술이 학년마다 깊어집니다</h2>
           <p className="muted">중1은 알아차리고, 중2는 탐색하고, 중3은 계획하고 실천합니다.</p>
           <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="years-h">
-            <table className="year-table">
-              <thead><tr><th scope="col">사회정서기술</th><th scope="col">중1</th><th scope="col">중2</th><th scope="col">중3</th></tr></thead>
-              <tbody>
+            <table className="year-table" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">사회정서기술</th><th scope="col" role="columnheader">중1</th><th scope="col" role="columnheader">중2</th><th scope="col" role="columnheader">중3</th></tr></thead>
+              <tbody role="rowgroup">
                 {standards.slice().sort((x, y) => AREAS.indexOf(x.area) - AREAS.indexOf(y.area) || x.code.localeCompare(y.code)).map((s) => (
-                  <tr key={s.code} className={`a-${areaKey(s.area)}`}>
-                    <th scope="row"><Link href={`/standards/${s.code}`}>{s.skill}</Link><span className="yt-area"><AreaTag area={s.area} /> {s.code}</span></th>
-                    <td>{s.topics[1]}</td><td>{s.topics[2]}</td><td>{s.topics[3]}</td>
+                  <tr key={s.code} role="row" className={`a-${areaKey(s.area)}`}>
+                    <th scope="row" role="rowheader"><Link href={`/standards/${s.code}`}>{s.skill}</Link><span className="yt-area"><AreaTag area={s.area} /> {s.code}</span></th>
+                    <td role="cell" data-label="중1">{s.topics[1]}</td><td role="cell" data-label="중2">{s.topics[2]}</td><td role="cell" data-label="중3">{s.topics[3]}</td>
                   </tr>
                 ))}
               </tbody>
