@@ -53,7 +53,7 @@ export default function CurriculumIndex() {
                 {standards.slice().sort((x, y) => AREAS.indexOf(x.area) - AREAS.indexOf(y.area) || x.code.localeCompare(y.code)).map((s) => (
                   <tr key={s.code} role="row" className={`a-${areaKey(s.area)}`}>
                     <th scope="row" role="rowheader"><Link href={`/standards/${s.code}`}>{s.skill}</Link><span className="yt-area"><AreaTag area={s.area} /> {s.code}</span></th>
-                    <td role="cell" data-label="중1">{s.topics[1]}</td><td role="cell" data-label="중2">{s.topics[2]}</td><td role="cell" data-label="중3">{s.topics[3]}</td>
+                    {[1, 2, 3].map((g) => <td role="cell" key={g}><span className="yt-grade" aria-hidden="true">중{g}</span>{s.topics[g]}</td>)}
                   </tr>
                 ))}
               </tbody>
